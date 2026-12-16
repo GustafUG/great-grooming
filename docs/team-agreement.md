@@ -42,14 +42,14 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | TODO: name | TODO: name |
-| Content model and data | TODO: name | TODO: name |
-| The informational task | TODO: name | TODO: name |
-| The transactional task | TODO: name | TODO: name |
-| Design and accessibility | TODO: name | TODO: name |
-| Research and testing | TODO: name | TODO: name |
+| Releases and repository | GustafUG | Alone |
+| Content model and data | GustafUG | Alone |
+| The informational task | Juan-ugent | Kevin-UGent |
+| The transactional task | Kevin-UGent | Juan-ugent |
+| Design and accessibility | Tanja | yisbiset |
+| Research and testing | yisbiset | Tanja |
 
-- **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
+- **How we share the roles:** As the course's default for our team size of 5.
 
 ## How we communicate
 
@@ -64,10 +64,10 @@ chat.
 
 </td></tr></table>
 
-- **Where we talk:** TODO: a chat, a call, in person
-- **How quickly we answer a teammate:** TODO:
-- **When and how long we meet:** TODO:
-- **Where we write down what we agreed:** TODO:
+- **Where we talk:** Teams calls and Whatsapp
+- **How quickly we answer a teammate:** Whatsapp
+- **When and how long we meet:** Wednesdays 9:00 – 11:00
+- **Where we write down what we agreed:** Word document
 
 ## How we decide
 
@@ -81,10 +81,10 @@ team. If we cannot agree in one meeting, the role holder decides and writes a de
 
 </td></tr></table>
 
-- **What a role holder decides alone:** TODO:
-- **What needs the pair:** TODO:
-- **What needs the whole team:** TODO:
-- **How we settle a disagreement, and when we write a decision record:** TODO:
+- **What a role holder decides alone:** Choices inside their own role, keeping the group updated about major decisions made. 
+- **What needs the pair:** A change to the initial task approach agreed on earlier needs pair approval. 
+- **What needs the whole team:** Review changes that affect various tasks of the project
+- **How we settle a disagreement, and when we write a decision record:** We discuss any disagreements in Teams meetings, if no resolution is found, the team will vote. If voting is relatively even (a 3 vs 2 split for example) the task’s role holder will decide and will need to write a decision record on the disagreement and what was chosen and why. 
 
 ## When a pull request is done
 
@@ -109,7 +109,6 @@ The author of a pull request merges it when all of this is true:
 
 We ask a teammate for a review when the author is not sure of a change.
 
-TODO: keep this list or change it, add your own rules, then delete this line.
 
 ## The AI note
 
@@ -129,7 +128,7 @@ Every pull request has the section *AI note: what I asked AI, and what I checked
 heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
 no AI tool was used, the note says "No AI used".
 
-- **How we check what an AI tool wrote before we use it:** TODO:
+- **How we check what an AI tool wrote before we use it:** Review it in a preview page before asking for a pull request.
 
 ## When someone stops contributing
 
@@ -145,9 +144,9 @@ and update this agreement.
 
 </td></tr></table>
 
-- **What counts as stopping for us:** TODO: for example no answer for a number of days, or a task left open after its date
-- **What the pair does first:** TODO:
-- **What the whole team does next:** TODO: with a new task and a date
+- **What counts as stopping for us:** Not responding for messages and not contributing to either your primary or secondary role after being asked repeatedly.
+- **What the pair does first:** Focus on their own tasks and continuously  review progress made on the secondary task.
+- **What the whole team does next:** Make sure cohesion is not lost as the project takes place.
 - **How we record what happened:** We change this agreement when we share the roles or the work again.
 
 ## Agreed by
@@ -164,7 +163,8 @@ member. Update the agreement when a member leaves or joins, or when the roles ch
 
 | Member | Date |
 | --- | --- |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
+| Juan-ugent | 26/11/2026 |
+| GustafUG | 26/11/2026 |
+| yisbiset | 26/11/2026 |
+| Kevin-UGent | 26/11/2026 |
+| Tanja | 26/11/2026 |
