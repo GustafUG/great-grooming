@@ -1,4 +1,5 @@
 # Project brief
+**Written by:** Tanja 
 
 The short description of your site: who it is for and what it does. Its reader has never seen your
 site, so write what a stranger needs to understand it. Keep the brief
@@ -30,10 +31,10 @@ made-up city library. It runs author talks, a reading group and story hours for 
 
 </td></tr></table>
 
-- **The promise:** TODO: [Your service] helps [who] to [do what], so that [what the organisation gets].
-- **Who runs it:** TODO:
-- **What it offers:** TODO:
-- **Real or made up:** TODO:
+- **The promise:** Great Grooming helps pet owners as potential or customers to find suitable grooming services for their dogs or cats, so that the salon can understand their needs and have their requests for bookings made through the website. 
+- **Who runs it:** Great Grooming is a fictional pet grooming salon, and their website is run by project team 23 of Creating Value with Websites at UGent. 
+- **What it offers:** The website provides information about the cat and dog grooming services available at the salon, introduces and provides information about the salon itself and the groomers/employees, and lets visitors/customers submit booking requests for grooming appointments. 
+- **Real or made up:** Great Grooming is a made up business made for the academic group project at Universiteit Gent's Creating Value with Websites module. It does not operate as a real salon and any bookings made do not result in any real appointment for pet grooming services. 
 
 ## Its users
 
@@ -53,17 +54,18 @@ count them at two events.
 
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visitors/Pet owners | Explore the grooming services available, learn about the salon and its groomers, and submit an appointment booking request | An understanding of the services available, and if a booking request is submitted, a confirmation that their information has been saved. |
+| Groomers/Employees/Administrators | View any submitted appointment booking request and access the information related to booking, as well as access to view and change information available on the website | Access to view and cancel the submitted booking request, access to the information needed for the appointment |
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| https://www.wamigrooming.com/en | 17/12/2026 | The website shows all their grooming services and salon locations. The website continuously has a button available on the screen at all times to lead to a booking appointment form, showing the primary task as the transactional task and the importance of it being easily accessible and easy to contact or book. |
+| https://www.groomingperfect.be/ | 17/12/2026| The website explains its grooming services clearly and introduces the salon owner showcasing the value of combining service information available as an informational task and a personal introduction to build trust. |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
-| TODO: | TODO: |
+| Which grooming services and pet categories will be in the final version exactly | The team will agree on the final service list and categories before completing the website's content |
+| Whether visitors can understand the appointment-request booking process and complete it without difficulty | The team will test the primary task with a user, or conduct a self-test if an external tester is unavailable, and record the findings in the test report. |
 
 ## The two tasks, ranked
 
@@ -88,16 +90,16 @@ tells the library how many people are coming.
 
 </td></tr></table>
 
-1. **Task 1 (the primary task):** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
-2. **Task 2:** TODO: the task, as an action
-   - **Type:** TODO: informational, transactional, application or platform
-   - **Outcome:** TODO: what the user has when it is done
-   - **When it fails:** TODO: what users lose
+1. **Task 1 (the primary task):** Submit an appointment booking request 
+   - **Type:** Transactional 
+   - **Outcome:** The visitor completes and submits an appointment booking request. The website saves the request in its database and makes it accessible through the admin system and displays a submission confirmation. 
+   - **When it fails:** The visitor cannot submit their request, and the business cannot keep track of their bookings or access the information needed to review for services and bookings.
+2. **Task 2:** Find information about Great Grooming and its grooming services. 
+   - **Type:** Informational 
+   - **Outcome:** The visitor can explore the grooming services, learn about the available services, learn about the groomers and understand what the business offers for dogs and cats.
+   - **When it fails:** Visitors may not understand which services are available or whether the salon is suitable for their pets, making them less likely to submit an appointment booking request, which would also result in the salon losing out on business too. 
 
-**Why task 1 must work first:** TODO: two or three sentences
+**Why task 1 must work first:** The appointment booking request function is the primary task as it allows the visitors to take action in securing a service, and ensures that submitted booking requests are stored for the team to view as it contains important information relevant to providing a satisfactory delivery grooming service. Although informational task helps visitors understand what the business offers and helps them make informed decisions, it does not surpass the importance of the surety of being able to book an appointment which leads to the business likely securing payment which they need in order to survive. Both tasks are important, but transactional function must work reliably for the website to fulfil its main purpose. 
 
 ## Constraints
 
@@ -114,7 +116,7 @@ people, time and budget. If you have nothing to add, write "None".
 - Test data only: made-up names, e-mail addresses and bookings, never real personal data.
 - No payments.
 - Free plans only.
-- TODO: add any other constraint your project has, or write "None".
+- The project is developed by students with limited academic timeframe available and no budget. Great Grooming is fictional, so there are no real salon employees or customers t manage appointments, therefore the booking function is for demonstration, grading and testing purposes only. 
 
 ## Not in this version
 
@@ -131,5 +133,5 @@ events are full more than a week before they take place.
 
 | Left out | Why | We look at it again when |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Online Payments | The website is an academic project and does not process real customer transactions | The project becomes a real operating business that needs customers to be able to pay online |
+| Customer accounts and appointment history | These features are not necessary for the two main user tasks and would complicate the project unnecessarily. | The business needs returning customers to log in and manage their previous or upcoming appointments, or set up a loyal customers programme. |
