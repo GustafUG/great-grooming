@@ -1,4 +1,5 @@
 # Requirements
+**Written by Juan-ugent**
 
 What the site must do, written so that someone else can check it. Each requirement expresses a need of
 your users, and has a check that passes or fails on the live site. Add a row per requirement.
@@ -44,5 +45,9 @@ is saved.
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A user can book an available time slot with the features he or she desires and receive a confirmation| The staff has to know whether they have a pet comming for a grooming along with the main characteristics of said pet so that they can prepare | Book a grooming sesion of either size, fill in made-up details then see if a confirmation message appears and if in the admin page the reservation is listed | not yet: not built |
+| R2 | The same timeslot cannot be booked multiple times | Avoids double bookings of the same timeslot which avoids customers getting angry at staff | After having done a booking try and repeat said booking with the same timeslot, the book button should be deactivated | not yet: not built |
+| R3 | A new user can navigate the site effectively and preform a booking quickly | Lowers the demand the server faces while having a streamlined booking process avoids users being frustrated which could result in them not booking with us| Give a new user the task to book a grooming for a large dog at a given time with fictional data and time them, they should be able to preform the booking in under 3 minutes | not yet: to be done|
+| R4 | A user can search through different types of services to find the ones they wnat quickly | Allows for a more streamlined booing process for customers that already know what they want| In the filter of the user view of the webpage filter for dogs and check only dog groomings show up| not yet: not built|
+| R5 | All the information about the booking has to be included in the same place before they book| Enables that the user can check information about their booking such as what they type of grooming session they are booking, at what time and what is the price | Try doing a booking in the user-view of the page and make sure that the type of service, timeslot chosen and price are all in the same screen without the need to scroll  and is placed before the booking is finalised| not yet: to be built|
+| R6 | An administrator can check which bookings have been made and be able to delete them| Staff is able to check which tyes of pets are expected to come and thus prepare for them |Create a made-up booking request then check that in the /admin page the details are shown and then cancel the request. When reloading check that the booking remains canceled| not yet: to be built|
