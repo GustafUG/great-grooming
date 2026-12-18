@@ -77,7 +77,7 @@ describe('the public pages', () => {
   it("home: the home page record's title, and \"opens soon\" while there is no clinic", async () => {
     const page = html(await HomePage())
     expect(page).toContain(seeded('home').title)
-    expect(page).toContain('The repair clinic opens soon')
+    expect(page).toContain('Bookings open soon')
     expect(page).not.toContain('href="/clinics/')
     // The pricing rule comes from the Site facts global.
     expect(page).toContain(CAMPUS_CYCLE.pricingRule)
@@ -156,7 +156,7 @@ describe('the public pages', () => {
       const page = html(await HomePage())
       expect(page).toContain('href="/clinics/saturday-repair-clinic"')
       expect(page).not.toContain('href="/clinics/spring-repair-clinic"')
-      expect(page).not.toContain('The repair clinic opens soon')
+      expect(page).not.toContain('Bookings open soon')
       const list = html(await ClinicsPage())
       expect(list).toContain('href="/clinics/saturday-repair-clinic"')
       expect(list).toContain('Saturday repair clinic')
@@ -168,7 +168,7 @@ describe('the public pages', () => {
 
   it('/clinics: the truthful empty state while there is no clinic', async () => {
     const list = html(await ClinicsPage())
-    expect(list).toContain('The repair clinic opens soon')
+    expect(list).toContain('Bookings open soon')
   })
 
   it('/about shows the about page record, with a title for the browser tab', async () => {
