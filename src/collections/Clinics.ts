@@ -46,7 +46,12 @@ export const Clinics: CollectionConfig = {
       },
     },
     // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
-
+    {
+      name: 'included',
+      type: 'textarea',
+      admin: { description: 'What the service includes, for example: bath, brush-out, nail clipping.' },
+    },
+    
     // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
     // once, in each time slot's "clinic" field.
     {
