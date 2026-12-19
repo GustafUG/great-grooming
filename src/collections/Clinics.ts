@@ -5,7 +5,8 @@ import { day, slug, startTime } from './fields'
 
 // The Saturday repair clinic: when and where it happens. Its bookable times are in Time Slots.
 export const Clinics: CollectionConfig = {
-  slug: 'clinics',
+  slug: 'clinics',  
+  labels: { singular: 'Service', plural: 'Services' },
   admin: {
     useAsTitle: 'name',
   },
