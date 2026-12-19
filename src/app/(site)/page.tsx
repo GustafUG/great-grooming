@@ -36,7 +36,7 @@ export default async function HomePage() {
         text={home?.intro}
         image={imageFrom(picture)}
         actions={
-                    <ButtonLink href="/clinics" size="lg">
+                    <ButtonLink href="/services" size="lg">
             Repair clinic
           </ButtonLink>
         }
@@ -50,7 +50,7 @@ export default async function HomePage() {
             <>
               <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
               <p>{clinic.summary}</p>
-              <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+              <ButtonLink href={`/services/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
             </>
           ) : (
             <>
