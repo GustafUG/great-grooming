@@ -36,7 +36,7 @@ export default async function HomePage() {
         text={home?.intro}
         image={imageFrom(picture)}
         actions={
-          <ButtonLink href={clinic ? `/clinics/${clinic.slug}` : '/clinics'} size="lg">
+                    <ButtonLink href="/clinics" size="lg">
             Repair clinic
           </ButtonLink>
         }
