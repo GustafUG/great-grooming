@@ -89,6 +89,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    groomers: {
+      services: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -270,8 +273,29 @@ export interface Clinic {
    * What the service includes, for example: bath, brush-out, nail clipping.
    */
   included?: string | null;
+  groomers?: (number | Groomer)[] | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "groomers".
+ */
+export interface Groomer {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  description?: string | null;
+  services?: {
+    docs?: (number | Clinic)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
@@ -351,21 +375,6 @@ export interface Member {
     | null;
   password?: string | null;
   collection: 'members';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "groomers".
- */
-export interface Groomer {
-  id: number;
-  name: string;
-  /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
-   */
-  slug: string;
-  description?: string | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -557,6 +566,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   endTime?: T;
   summary?: T;
   included?: T;
+  groomers?: T;
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -596,6 +606,7 @@ export interface GroomersSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  services?: T;
   updatedAt?: T;
   createdAt?: T;
 }

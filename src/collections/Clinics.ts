@@ -52,6 +52,7 @@ export const Clinics: CollectionConfig = {
       type: 'textarea',
       admin: { description: 'What the service includes, for example: bath, brush-out, nail clipping.' },
     },
+        { name: 'groomers', type: 'relationship', relationTo: 'groomers', hasMany: true },
     
     // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
     // once, in each time slot's "clinic" field.
