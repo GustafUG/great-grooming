@@ -14,5 +14,6 @@ export const Groomers: CollectionConfig = {
     { name: 'name', type: 'text', required: true },
     slug,
     { name: 'description', type: 'textarea' },
+    { name: 'services', type: 'join', collection: 'clinics', on: 'groomers' },
   ],
 }

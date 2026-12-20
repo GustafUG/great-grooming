@@ -7,6 +7,7 @@ import * as migration_20261004_222941_members_area from './20261004_222941_membe
 import * as migration_20261216_163714_remove_example from './20261216_163714_remove_example';
 import * as migration_20261219_101804_whats_included from './20261219_101804_whats_included';
 import * as migration_20261219_133935_groomers from './20261219_133935_groomers';
+import * as migration_20261219_235659_service_groomers from './20261219_235659_service_groomers';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261219_133935_groomers.up,
     down: migration_20261219_133935_groomers.down,
-    name: '20261219_133935_groomers'
+    name: '20261219_133935_groomers',
+  },
+  {
+    up: migration_20261219_235659_service_groomers.up,
+    down: migration_20261219_235659_service_groomers.down,
+    name: '20261219_235659_service_groomers'
   },
 ];
