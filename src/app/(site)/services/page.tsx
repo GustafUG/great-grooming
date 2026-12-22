@@ -40,7 +40,7 @@ export default async function ClinicsPage() {
           <p>When it opens, you can book a time slot on this page and bring your bicycle for a check or a repair.</p>
         </Notice>
       ) : (
-        <ul className="grid max-w-3xl gap-block">
+        <ul className="grid grid-cols-1 gap-block sm:grid-cols-2">
           {clinics.map((clinic) => (
             <li key={clinic.id} className="grid">
               <FramedCard title={clinic.name} href={`/services/${clinic.slug}`} accent="coral" headingLevel="h2">
