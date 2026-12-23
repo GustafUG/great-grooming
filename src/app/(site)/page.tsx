@@ -37,7 +37,7 @@ export default async function HomePage() {
         image={imageFrom(picture)}
         actions={
                     <ButtonLink href="/services" size="lg">
-            Grooming
+            Grooming Services
           </ButtonLink>
         }
       />
