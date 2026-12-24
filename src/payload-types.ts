@@ -273,6 +273,10 @@ export interface Clinic {
    * What the service includes, for example: bath, brush-out, nail clipping.
    */
   included?: string | null;
+  /**
+   * Optional image for this grooming service. If empty, the page uses the shared Grooming image.
+   */
+  image?: (number | null) | Media;
   groomers?: (number | Groomer)[] | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
@@ -566,6 +570,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   endTime?: T;
   summary?: T;
   included?: T;
+  image?: T;
   groomers?: T;
   timeSlots?: T;
   updatedAt?: T;
