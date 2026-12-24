@@ -25,7 +25,7 @@ const OFFSETS = { mint: 'offset-mint', purple: 'offset-purple', coral: 'offset-c
 export function FramedCard({ title, href, image, accent = 'mint', headingLevel = 'h3', children, className }: FramedCardProps) {
   const Heading = headingLevel
   return (
-    <article className={cn('framed grid overflow-hidden', image && 'sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]', OFFSETS[accent], className)}>
+    <article className={cn('framed grid overflow-hidden bg-yellow-tint', image && 'sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]', OFFSETS[accent], className)}>
       {image && (
         <div className="relative aspect-[16/9] border-b-2 border-ink sm:aspect-auto sm:min-h-44 sm:border-r-2 sm:border-b-0">
           {/* A fixed shape (aspect ratio) holds the picture's place, so nothing jumps while it loads. */}

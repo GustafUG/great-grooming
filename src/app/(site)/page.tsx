@@ -3,6 +3,8 @@
 // in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
 // every page at once.
 import { getPayload } from 'payload'
+import Link from 'next/link'
+import { CalendarCheck, Cat, Dog, Heart } from 'lucide-react'
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { Hero } from '@/components/site/Hero'
 import { Notice } from '@/components/site/Notice'
@@ -24,47 +26,81 @@ export default async function HomePage() {
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
   const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
+  const heroPicture = imageFrom(picture)
   // The newest clinic: the one a user can book now.
-  const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
-  // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
+  const clinics = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 4 })).docs
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
   return (
-    <div className="grid gap-section pt-6 sm:pt-10">
+    <div className="grid pb-section">
       <Hero
         title={home?.title ?? SITE_NAME}
         text={home?.intro}
-        image={imageFrom(picture)}
+        image={heroPicture}
         actions={
-                    <ButtonLink href="/services" size="lg">
+          <ButtonLink href="/services" size="lg">
             Grooming Services
           </ButtonLink>
         }
       />
 
-      <section aria-labelledby="clinic" className="grid gap-block">
-        <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
-          <Badge tone="coral">Let us clean your pet</Badge>
-          <h2 id="clinic" className="text-2xl">Grooming</h2>
-          {clinic ? (
-            <>
-              <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
-              <p>{clinic.summary}</p>
-              <ButtonLink href={`/services/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
-            </>
-          ) : (
-            <>
-              <p className="font-semibold">Bookings open soon</p>
-              <p>When we open, you can book a time here for your pet.</p>
-            </>
-          )}
-        </div>
-        {facts.pricingRule && (
-          <Notice>
-            <p>{facts.pricingRule}</p>
-          </Notice>
+      <section aria-labelledby="grooming" className="grid gap-block py-section">
+        <Badge tone="coral">Let us clean your pet</Badge>
+        <h2 id="grooming" className="text-3xl">Grooming</h2>
+        {clinics.length > 0 ? (
+          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            {clinics.map((clinic) => (
+              <li key={clinic.id} className="grid">
+                <article className="grid overflow-hidden rounded-panel bg-coral-tint">
+                  <div className="aspect-[4/3] bg-image-placeholder" aria-hidden="true" />
+                  <div className="grid content-start gap-3 p-4 sm:p-5">
+                    <h3 className="text-xl">
+                      <Link href={`/services/${clinic.slug}`} className="text-ink no-underline hover:underline">
+                        {clinic.name}
+                      </Link>
+                    </h3>
+                    <p className="text-sm font-semibold">{formatWhen(clinic)}</p>
+                    <p>{clinic.summary}</p>
+                    <ButtonLink href={`/services/${clinic.slug}`} className="mt-auto w-full bg-ink text-canvas">Book a time slot</ButtonLink>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <>
+            <p className="font-semibold">Bookings open soon</p>
+            <p>When we open, you can book a time here for your pet.</p>
+          </>
         )}
       </section>
+
+      <section aria-labelledby="different" className="-mx-gutter grid gap-block rounded-t-[2.5rem] bg-blue-tint px-gutter py-section">
+        <h2 id="different" className="text-3xl">What makes us different?</h2>
+        <div className="grid grid-cols-2 gap-6 text-center lg:grid-cols-4">
+          <div className="grid justify-items-center gap-3">
+            <div className="grid size-28 place-items-center rounded-full bg-canvas sm:size-32"><Dog aria-hidden="true" className="size-12" /></div>
+            <p className="max-w-[18ch] font-semibold">Small, medium and large dogs</p>
+          </div>
+          <div className="grid justify-items-center gap-3">
+            <div className="grid size-28 place-items-center rounded-full bg-canvas sm:size-32"><Cat aria-hidden="true" className="size-12" /></div>
+            <p className="max-w-[18ch] font-semibold">Long and short-haired cats</p>
+          </div>
+          <div className="grid justify-items-center gap-3">
+            <div className="grid size-28 place-items-center rounded-full bg-canvas sm:size-32"><Heart aria-hidden="true" className="size-12" /></div>
+            <p className="max-w-[18ch] font-semibold">Dog-free cat sessions</p>
+          </div>
+          <div className="grid justify-items-center gap-3">
+            <div className="grid size-28 place-items-center rounded-full bg-canvas sm:size-32"><CalendarCheck aria-hidden="true" className="size-12" /></div>
+            <p className="max-w-[18ch] font-semibold">Easy online booking</p>
+          </div>
+        </div>
+      </section>
+      {facts.pricingRule && (
+        <Notice tone="warning" className="mt-8 w-full max-w-3xl justify-self-start bg-yellow">
+          <p>{facts.pricingRule}</p>
+        </Notice>
+      )}
     </div>
   )
 }

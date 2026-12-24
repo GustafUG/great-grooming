@@ -7,7 +7,7 @@
 // links are in MainNav.tsx.
 import { headers } from 'next/headers'
 import Link from 'next/link'
-import { Bike } from 'lucide-react'
+import { PawPrint } from 'lucide-react'
 import { getPayload } from 'payload'
 import { signOut } from '@/app/(site)/account/actions'
 import { Button } from '@/components/ui/button'
@@ -45,14 +45,14 @@ export async function Header() {
       >
         Skip to main content
       </a>
-      <header className="border-b border-line">
-        <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-4">
+      <header className="absolute top-5 right-3 left-3 z-20 rounded-full bg-canvas px-2 sm:right-20 sm:left-20">
+        <div className="mx-auto flex min-h-[68px] max-w-page items-center justify-center sm:justify-between sm:gap-x-8 sm:px-4">
           <Link
             href="/"
-            className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-ink no-underline"
+            className="hidden min-h-11 items-center gap-3 font-heading text-xl font-semibold text-ink no-underline sm:flex"
           >
             <span className="framed grid size-10 place-items-center rounded-control bg-yellow-tint [--offset-size:3px]">
-              <Bike aria-hidden="true" className="size-6" strokeWidth={2.25} />
+              <PawPrint aria-hidden="true" className="size-6" strokeWidth={2.25} />
             </span>
             {SITE_NAME}
           </Link>

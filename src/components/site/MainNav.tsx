@@ -38,18 +38,18 @@ export function MainNav({ account = false, loggedIn = false }: { account?: boole
   const pathname = usePathname() ?? ''
   const links = account ? [...LINKS, loggedIn ? ACCOUNT_LINK : LOGIN_LINK] : LINKS
   return (
-    <nav aria-label="Main">
-      <ul className="flex flex-wrap gap-x-1 gap-y-2">
+    <nav aria-label="Main" className="w-full sm:w-auto">
+      <ul className="flex w-full sm:w-auto">
         {links.map(({ href, label }) => {
           const current = currentFor(href, pathname)
           return (
-            <li key={href}>
+            <li key={href} className="flex-1 sm:flex-none">
               <Link
                 href={href}
                 aria-current={current}
                 className={cn(
                   // The focus ring sits further out than elsewhere, so it clears the open page's offset frame.
-                  'flex min-h-11 items-center rounded-control px-3 font-semibold text-ink no-underline focus-visible:outline-offset-6',
+                  'flex min-h-11 w-full items-center justify-center rounded-full px-1 text-sm font-semibold text-ink no-underline sm:w-auto sm:px-3 sm:text-base',
                   current
                     ? 'framed rounded-control font-bold [--offset-size:4px]'
                     : 'border-2 border-transparent hover:bg-blue-tint',

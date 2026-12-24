@@ -1,14 +1,6 @@
-// What this is: the big opening of the home page: a short line above the title (the tagline), the
-// title, one or two sentences, the main actions and a photo. No slideshow: one clear message and the
-// two things a user comes to do. On a phone the photo goes below the text.
-//
-// What to change for your own site: the TAGLINE below. The title, text and photo come from the home
-// page's record and the media library in /admin; the actions from src/app/(site)/page.tsx.
+// The home-page opening: a full-width photo with a centred cream booking card over it.
 import Image from 'next/image'
 import type { ReactNode } from 'react'
-
-// W4: put your own name in this tagline
-const TAGLINE = 'Pet grooming made easy · a site by team 23'
 
 type HeroProps = {
   title: string
@@ -19,26 +11,24 @@ type HeroProps = {
 
 export function Hero({ title, text, actions, image }: HeroProps) {
   return (
-    <section className="grid items-center gap-block rounded-panel bg-mint-wash p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
-      <div className="grid gap-5">
-        <p className="text-sm font-bold tracking-[0.08em] text-ink-soft uppercase">{TAGLINE}</p>
-        <h1 className="text-4xl">{title}</h1>
-        {text && <p className="max-w-[46ch] text-lg">{text}</p>}
-        {actions && <div className="mt-2 flex flex-wrap gap-3">{actions}</div>}
-      </div>
+    <section className="relative -mx-gutter -mt-28 h-[540px] overflow-hidden rounded-b-panel lg:h-[600px]">
       {image && (
-        // The frame and its solid offset are the course's look for a featured picture.
-        <div className="framed relative aspect-[4/3] overflow-hidden offset-purple [--offset-size:10px]">
+        <div className="absolute inset-0 bg-image-placeholder">
           <Image
             src={image.src}
             alt={image.alt}
             fill
             priority
-            sizes="(min-width: 1024px) 34rem, 100vw"
+            sizes="100vw"
             className="object-cover"
           />
         </div>
       )}
+      <div className="absolute inset-x-5 bottom-6 grid justify-items-center rounded-panel bg-canvas px-5 py-7 text-center sm:inset-x-auto sm:bottom-8 sm:left-1/2 sm:w-[min(32rem,calc(100%-3rem))] sm:-translate-x-1/2 sm:px-10 sm:py-8 lg:bottom-10">
+        <h1 className="text-4xl">{title}</h1>
+        {text && <p className="mt-3 max-w-[42ch] text-lg">{text}</p>}
+        {actions && <div className="mt-5 flex justify-center">{actions}</div>}
+      </div>
     </section>
   )
 }
