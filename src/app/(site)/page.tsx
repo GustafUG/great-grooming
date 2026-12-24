@@ -21,15 +21,18 @@ export const dynamic = 'force-dynamic'
 // The home page's picture, from the media library. To use another one, upload it in /admin and put
 // its file name here.
 const HOME_IMAGE = 'workshop-tools'
+const CLINIC_IMAGE = 'clinic-tools'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
-  const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
-  const heroPicture = imageFrom(picture)
+  const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, depth: 1, limit: 1 })).docs[0]
+  const headerPicture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
+  const clinicPicture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
+  const heroPicture = imageFrom(home?.image) ?? imageFrom(headerPicture)
+  const sharedClinicPicture = imageFrom(clinicPicture)
   // The newest clinic: the one a user can book now.
-  const clinics = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 4 })).docs
+  const clinics = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 1, limit: 4 })).docs
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
   return (
@@ -50,12 +53,14 @@ export default async function HomePage() {
         <h2 id="grooming" className="text-3xl">Grooming</h2>
         {clinics.length > 0 ? (
           <ul className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-4 lg:grid-cols-[repeat(4,minmax(0,1fr))] lg:gap-6">
-            {clinics.map((clinic) => (
+            {clinics.map((clinic) => {
+              const servicePicture = imageFrom(clinic.image) ?? sharedClinicPicture
+              return (
               <li key={clinic.id} className="grid min-w-0">
                 <article className="box-border flex min-w-0 flex-1 flex-col rounded-panel bg-coral-tint">
-                  {heroPicture ? (
+                  {servicePicture ? (
                     <div className="relative aspect-square w-full flex-shrink-0 overflow-hidden rounded-t-panel sm:aspect-[4/5]">
-                      <Image src={heroPicture.src} alt={heroPicture.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 50vw" className="object-cover" />
+                      <Image src={servicePicture.src} alt={servicePicture.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 50vw" className="object-cover" />
                     </div>
                   ) : (
                     <div className="aspect-square w-full flex-shrink-0 overflow-hidden rounded-t-panel bg-image-placeholder sm:aspect-[4/5]" aria-hidden="true" />
@@ -72,7 +77,8 @@ export default async function HomePage() {
                   </div>
                 </article>
               </li>
-            ))}
+              )
+            })}
           </ul>
         ) : (
           <>
