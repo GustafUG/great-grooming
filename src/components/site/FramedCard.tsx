@@ -25,14 +25,14 @@ const OFFSETS = { mint: 'offset-mint', purple: 'offset-purple', coral: 'offset-c
 export function FramedCard({ title, href, image, accent = 'mint', headingLevel = 'h3', children, className }: FramedCardProps) {
   const Heading = headingLevel
   return (
-    <article className={cn('framed grid overflow-hidden bg-yellow-tint', image && 'sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]', OFFSETS[accent], className)}>
+    <article className={cn('framed box-border flex min-w-0 flex-1 flex-col bg-yellow-tint', OFFSETS[accent], className)}>
       {image && (
-        <div className="relative aspect-[16/9] border-b-2 border-ink sm:aspect-auto sm:min-h-44 sm:border-r-2 sm:border-b-0">
+        <div className="relative aspect-square w-full flex-shrink-0 overflow-hidden rounded-t-[calc(var(--radius-frame)-2px)] border-b-2 border-ink sm:aspect-[4/5]">
           {/* A fixed shape (aspect ratio) holds the picture's place, so nothing jumps while it loads. */}
           <Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 16rem, 100vw" className="object-cover" />
         </div>
       )}
-      <div className="grid content-start gap-3 p-5 sm:p-6">
+      <div className="flex min-w-0 flex-1 flex-col gap-3 p-3 sm:p-5">
         <Heading className="text-xl">
           {href ? (
             <Link href={href} className="text-ink underline decoration-ink/60 decoration-2 hover:decoration-link">
