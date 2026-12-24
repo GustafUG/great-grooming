@@ -52,6 +52,14 @@ export const Clinics: CollectionConfig = {
       type: 'textarea',
       admin: { description: 'What the service includes, for example: bath, brush-out, nail clipping.' },
     },
+    {
+      name: 'image',
+      type: 'relationship',
+      relationTo: 'media',
+      admin: {
+        description: 'Optional image for this grooming service. If empty, the page uses the shared Grooming image.',
+      },
+    },
         { name: 'groomers', type: 'relationship', relationTo: 'groomers', hasMany: true },
     
     // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
