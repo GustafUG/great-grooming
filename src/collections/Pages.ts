@@ -26,6 +26,14 @@ export const Pages: CollectionConfig = {
       type: 'textarea',
     },
     {
+      name: 'image',
+      type: 'relationship',
+      relationTo: 'media',
+      admin: {
+        description: 'Optional header image for this page. The home page uses this image; if empty, it keeps the shared fallback image.',
+      },
+    },
+    {
       name: 'body',
       type: 'richText',
       // Headings h2 to h4 only: the page's title is already its one h1, so an editor cannot add a
