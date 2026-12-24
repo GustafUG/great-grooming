@@ -3,6 +3,7 @@
 // in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
 // every page at once.
 import { getPayload } from 'payload'
+import Image from 'next/image'
 import Link from 'next/link'
 import { CalendarCheck, Cat, Dog, Heart } from 'lucide-react'
 import { ButtonLink } from '@/components/site/ButtonLink'
@@ -48,20 +49,26 @@ export default async function HomePage() {
         <Badge tone="coral">Let us clean your pet</Badge>
         <h2 id="grooming" className="text-3xl">Grooming</h2>
         {clinics.length > 0 ? (
-          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          <ul className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-4 lg:grid-cols-[repeat(4,minmax(0,1fr))] lg:gap-6">
             {clinics.map((clinic) => (
-              <li key={clinic.id} className="grid">
-                <article className="grid overflow-hidden rounded-panel bg-coral-tint">
-                  <div className="aspect-[4/3] bg-image-placeholder" aria-hidden="true" />
-                  <div className="grid content-start gap-3 p-4 sm:p-5">
+              <li key={clinic.id} className="grid min-w-0">
+                <article className="box-border flex min-w-0 flex-1 flex-col rounded-panel bg-coral-tint">
+                  {heroPicture ? (
+                    <div className="relative aspect-square w-full flex-shrink-0 overflow-hidden rounded-t-panel sm:aspect-[4/5]">
+                      <Image src={heroPicture.src} alt={heroPicture.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 50vw" className="object-cover" />
+                    </div>
+                  ) : (
+                    <div className="aspect-square w-full flex-shrink-0 overflow-hidden rounded-t-panel bg-image-placeholder sm:aspect-[4/5]" aria-hidden="true" />
+                  )}
+                  <div className="flex min-w-0 flex-1 flex-col gap-3 p-3 sm:p-5">
                     <h3 className="text-xl">
-                      <Link href={`/services/${clinic.slug}`} className="text-ink no-underline hover:underline">
+                      <Link href={`/services/${clinic.slug}`} className="block min-w-0 text-ink no-underline hover:underline">
                         {clinic.name}
                       </Link>
                     </h3>
                     <p className="text-sm font-semibold">{formatWhen(clinic)}</p>
                     <p>{clinic.summary}</p>
-                    <ButtonLink href={`/services/${clinic.slug}`} className="mt-auto w-full bg-ink text-canvas">Book a time slot</ButtonLink>
+                    <ButtonLink href={`/services/${clinic.slug}`} className="mt-auto w-full max-w-full whitespace-normal bg-ink px-3 text-center text-canvas hover:bg-ink hover:text-canvas">Book a time slot</ButtonLink>
                   </div>
                 </article>
               </li>

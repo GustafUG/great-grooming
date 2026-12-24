@@ -40,13 +40,13 @@ export default async function ClinicsPage() {
           <p>When it opens, you can book a time slot on this page and bring your bicycle for a check or a repair.</p>
         </Notice>
       ) : (
-        <ul className="grid grid-cols-1 gap-block sm:grid-cols-2">
+        <ul className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-4 lg:grid-cols-[repeat(4,minmax(0,1fr))] lg:gap-6">
           {clinics.map((clinic) => (
-            <li key={clinic.id} className="grid">
-              <FramedCard title={clinic.name} href={`/services/${clinic.slug}`} accent="coral" headingLevel="h2">
+            <li key={clinic.id} className="grid min-w-0">
+              <FramedCard title={clinic.name} href={`/services/${clinic.slug}`} image={imageFrom(picture)} accent="coral" headingLevel="h2">
                 <p className="font-semibold">{formatWhen(clinic)}</p>
                 <p>{clinic.summary}</p>
-                <ButtonLink href={`/services/${clinic.slug}`} className="w-fit bg-ink text-canvas">Book a time slot</ButtonLink>
+                <ButtonLink href={`/services/${clinic.slug}`} className="mt-auto w-full max-w-full whitespace-normal bg-ink px-3 text-center text-canvas hover:bg-ink hover:text-canvas">Book a time slot</ButtonLink>
               </FramedCard>
             </li>
           ))}
