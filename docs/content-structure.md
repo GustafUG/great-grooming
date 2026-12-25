@@ -78,7 +78,7 @@ event's page lists its speakers, and each speaker's page lists their events.
 
 | Collection | Its fields |
 | --- | --- |
-| Services (slug: `clinics`) | name, slug, day, start time, end time, summary, included, groomers |
+| Services (slug: `clinics`) | name, slug, day, start time, end time, summary, included, image (optional, from the media library), groomers |
 | Groomers | name, slug, description |
 | Time Slots | service, starts at, places |
 | Bookings | time slot, name, e-mail address, note |
