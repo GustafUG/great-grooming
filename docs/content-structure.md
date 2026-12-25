@@ -119,7 +119,7 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 | --- | --- |
 | The confirmation page | `/services/<slug>/booked` |
 | The privacy page | `/privacy` |
-| The not-found page | Any address that does not exist shows "We could not find that page", with the buttons "Go to the home page" and "See the rooms" |
+| The not-found page | Any address that does not exist shows "We could not find that page", with the buttons "Go to the home page" and "See our grooming" |
 
 ## Navigation labels
 
