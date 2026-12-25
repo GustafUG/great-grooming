@@ -2,6 +2,8 @@ For teams; a learner working alone can delete this file.
 
 # Content and structure
 
+Written by: Kevin-UGent
+
 What content your site holds and how it is organised. It is read by everyone who adds a page or a
 field, so the site keeps one structure.
 
@@ -38,12 +40,19 @@ piece. Start with the content each user task needs. The columns:
 library's events calendar. Kept up to date by: the events coordinator, in `/admin`. Pages: the events
 list and each event's page. Status: checked.
 
-</td></tr></table>
+</td></tr></table> 
 
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: to write, written or checked |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: |
+| Services: name, summary, what is included, day and opening hours | Which service does my pet need, and what do I get? | The list of services our team agreed on | Content model and data, in `/admin` | Home page, Grooming page, each service's page | checked |
+| Time slots and places left | When can I come, and is there room? | The opening times our team agreed on | Content model and data, in `/admin` | Each service's page | checked |
+| Groomers: name and short description | Who will take care of my pet? | The made-up groomers our team agreed on | Content model and data, in `/admin` | Each service's page, each groomer's page | checked |
+| Pricing rule | What will it cost? | The pricing rule our team agreed on | Content model and data, in Site facts | Home page | checked |
+| Place and e-mail address | Where is the salon, and how do I contact it? | The place and e-mail address our team agreed on | Content model and data, in Site facts | Contact page, each service's page, the confirmation page | checked |
+| Bookings: name, e-mail address, chosen time, note | Is my appointment saved? | What the user types in the booking form | The user, through the form (editors read them in `/admin`) | Each service's page, the confirmation page | checked |
+| About text | Who is behind Great Grooming? | What our team wrote about ourselves | Content model and data, in `/admin` | About page | written |
+
+
 
 ## Content model
 
@@ -69,18 +78,19 @@ event's page lists its speakers, and each speaker's page lists their events.
 
 | Collection | Its fields |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Services (slug: `clinics`) | name, slug, day, start time, end time, summary, included, groomers |
+| Groomers | name, slug, description |
+| Time Slots | service, starts at, places |
+| Bookings | time slot, name, e-mail address, note |
 
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
-| TODO: two collections | TODO: |
-| TODO: two collections | TODO: |
+| Services and Time Slots | One-to-many: one service has many time slots, each time slot belongs to one service |
+| Time Slots and Bookings | One-to-many: one time slot has many bookings, each booking is for one time slot |
+| Services and Groomers | Many-to-many |
 
-- **Our many-to-many:** TODO: the two collections, and the page that shows it from each side
-- **Our drawing:** TODO: the line that shows the picture
+- **Our many-to-many:** Services and Groomers. A service can have several groomers, and a groomer works on several services. The link is stored once, on the services. Each service's page (`/services/<slug>`) lists its groomers under "Groomers", and each groomer's page (`/groomers/<slug>`) lists their services under "Services by" and the groomer's name.
+- **Our drawing:** ![Our content model](content-model.jpg)
 
 ## Sitemap
 
@@ -98,14 +108,18 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: | TODO: |
+| Home | `/` | Says what Great Grooming is, shows our services and "What makes us different?" | Grooming, each service's page, About, Contact |
+| Grooming | `/services` | Lists all our grooming services, each with "Book a time slot" | Each service's page |
+| A service's page | `/services/<slug>` | Shows the service, its groomers and the booking form | Each groomer's page, the confirmation page |
+| A groomer's page | `/groomers/<slug>` | Shows a groomer's experience and the services they work on | Each service's page |
+| About | `/about` | Tells who is behind Great Grooming | Contact |
+| Contact | `/contact` | Shows the place and the e-mail address | Home |
 
 | Page that does not count | Address |
 | --- | --- |
-| The confirmation page | TODO: |
-| The privacy page | TODO: |
-| The not-found page | TODO: what a user sees at an address that does not exist |
+| The confirmation page | `/services/<slug>/booked` |
+| The privacy page | `/privacy` |
+| The not-found page | Any address that does not exist shows "We could not find that page", with the buttons "Go to the home page" and "See the rooms" |
 
 ## Navigation labels
 
@@ -119,8 +133,8 @@ users use, and give your reason where a choice was not obvious.
 
 </td></tr></table>
 
-- **The words in our main menu:** TODO: in the order they appear
-- **Why users will understand these words:** TODO:
+- **The words in our main menu:** "Home", "Grooming", "About", "Contact"
+- **Why users will understand these words:** Pet owners come to the site to find grooming for their pet, so "Grooming" says directly where the services are. We chose it over "Services" because it names what we offer. "About" and "Contact" are the words every small business site uses, because they are straightforward.
 
 ## Each user task, step by step
 
@@ -140,14 +154,17 @@ steps on the live site without asking you.
 
 </td></tr></table>
 
-**Task 1:** TODO: the name of your primary task
+**Task 1:** Submit an appointment booking request
 
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the home page, the user chooses "Grooming" in the menu.
+2. The Grooming page lists our services. Under "Full Service", the user chooses "Book a time slot".
+3. The service's page shows "At a glance", "About the grooming", "Groomers" and "Book a time slot".
+4. Under "Book a time slot", the user picks a time under "Choose a time", fills in "Your name" and "Your e-mail address", and chooses **Book this slot**.
+5. The page "Booking saved" says: "Your booking is saved." Under "Your booking" it shows the service, the time and the place.
 
-**Task 2:** TODO: the name of your second task
+**Task 2:** Find information about Great Grooming and its grooming services
 
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the home page, the user chooses "Grooming" in the menu.
+2. The Grooming page lists our services. The user opens "Full Service".
+3. The service's page lists its groomers under "Groomers". The user opens "Annelies Peeters".
+4. The groomer's page shows her experience and, under "Services by Annelies Peeters", every service she works on.
