@@ -1,6 +1,7 @@
 For teams; a learner working alone can delete this file.
 
 # Design rationale
+## Written by Tanja
 
 Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
 they know what each choice protects.
@@ -34,8 +35,8 @@ on the event's page, under the seats left, so that the user sees both at once.
 
 </td></tr></table>
 
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:** The homepage on a laptop vs a phone
+- **What we changed between them:** The laptop version shows the four services and the four highlights in one row whilst the phone version shows them on top of eachother.
 
 ## Palette and type
 
@@ -53,15 +54,19 @@ Contrast Checker. We chose a warm background because the library's own posters u
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Cloud Puff #FFF7D6 | Page background, navigation banner, text on navy buttons |
+| Buttercup Sky #FFF2B2 | Service cards |
+| Sunwashed #FFE08A | Main booking button and footer |
+| Dewy Blue #A8C6E7 | What makes us different? band |
+| Morning Breeze #7FA8D6 | Image placeholders |
+| Navy #1F3A5F | Text and card booking buttons |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| Navy | Cloudpuff | 10.68:81 | WCAG contrast formula |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+- **Our fonts and sizes:** Cormorant Garamond 600 for headings and Inter for body text. The default body size is 1.0625rem
+- **Why these colours and fonts fit our users:** Yellow gives the site a bright friendly, and inviting feeling to the users and blue suggests cleanliness an freshness which aligns with the service offering of the company of cleaning your animals. Navy keeps text readable on both. The serif headings give the salon friendly and upscale feel while the plain body font makes service details which are important easy to read. 
 
 ## Layout at phone and laptop width
 
@@ -77,8 +82,8 @@ laptop, the cards are three in a row and the filters stay visible on the left.
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home | Large header photo with navigation banner and booking button, services below, services available show 2 in a row | same order, but services appear all in one row side by side |
+| Grooming page | Header and service cards in a row with 2 in a row, therefore 2 rows and 2 columns total| Header and service cards all in a row |
 
 ## The principles we applied
 
@@ -102,9 +107,9 @@ events list and on each event's page.
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Signifiers | Booking buttons are rounded, filled buttons with a text label | Service Cards |
+| Fitt's law | Large buttons that span the card width | "Book a time slot" on each service available's card |
+| Visibility of the system status | Each service shows its day and time before booking | On the service cards |
 
 ## Forms and feedback
 
@@ -129,13 +134,13 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | When there are free upcoming slots, the form appears with no time selected. A time, name and e-mail are required and the note is optional. The button says "Book this slot" and a notice asks for made-up details. Full slots are disabled and marked "Full". If there are no slots or all are full, the form is not shown, and a "Fully booked" notice appears when all are full. |
+| Pending | 	The button is disabled and says "Saving your booking…", which is also announced to screen readers. The fields stay visible. |
+| Invalid | 	A red "Not saved" box takes keyboard focus and lists what to correct. Each problem also appears beside its field, and entered values stay. |
+| Full | 	If the slot fills during submission, the form shows "Not saved" and "This slot is full. Choose another time." The time selection is cleared. |
+| Failed | A server error shows "Not saved" and asks the user to try again in a minute. More than five requests in an hour asks them to try again after an hour. A lost connection or answer shows "Not confirmed", because the booking may exist. Typed values stay and retrying is described as safe. The hidden anti-bot field gives a general "not saved" message. |
+| Repeated | The disabled button prevents a normal double press. Resending the same slot and e-mail after a lost reply opens the original confirmation without a duplicate. Reusing the form for a different slot or e-mail asks the user to reload the page. |
+| Saved | The user is sent to a confirmation page showing "Booking saved", a green "Saved" notice, the service, time and place, and: "Your booking is saved. This is a practice project: use made-up details; no one will contact you." An invalid confirmation link shows a warning instead. |
 
 ## What makes it our own
 
@@ -149,5 +154,5 @@ first. We kept the starter's form layout, because most of our users reserve on a
 
 </td></tr></table>
 
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** A yellow, blue and navy palette, new fonts, a floating navigation banner, a layout inspired by a golf club landing page found on pinterest (large header photo, image cards and a rounded highlights band), pet photos and wording about dogs and cats and grooming.
+- **What we kept from the starter, and why it fits our users:** We kept the booking structure and confirmation, as well as the online admin page structure; these all suited our users because they help prevent overbooking and duplicate booking like the starter page did and states what honestly has happened to the users about their booking confirmation. 
