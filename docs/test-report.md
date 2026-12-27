@@ -35,13 +35,13 @@ library. Date of the test: 6 May 2026.
 
 </td></tr></table>
 
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
+- **Task:** Tester was instructed to "book a service session for your cat"
+- **Who took part:** One person outside of the group who had not previously seen or used the website before
+- **Success:** The tester did manage to book an available session using the booking button and submitted the booking request without assistance 
+- **Version of the site:** The live website before any usability improvements 
+- **Device and browser:** Acer desktop on intel core 13, using google chrome as a browser
+- **Place:** Gent, Belgium
+- **Date of the test:** 24/12/2026
 
 ## What we saw
 
@@ -59,7 +59,7 @@ would ask; we watched one person.
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
+| 1 | The tester found the booking button easily and chose the first booking option without scrolling, meaning they booked the De-shedding spa treatment service. They did not realise there were any other available services besides the first one since the card took up the entire page and no other card was visible.| The original single-column layout did not make the full range of grooming options sufficiently visible to the user. The page also needed clearer guidance to encourage users to explore the available services that could be booked | We observed one tester only, so we cannot be certain whether other users or a large percentage would have the same difficulty |
 
 ## What we changed, and the retest
 
@@ -79,10 +79,10 @@ and a child without asking.
 
 </td></tr></table>
 
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
+- **Finding:** 1
+- **Fixed or not fixed:** Fixed. The layout and instructions were improved to make the available grooming treatments easier to discover. 
+- **What we changed:** We changed the grooming treatment cards to a side by side column layout, allowing to see more options at once. We also changed the heading to make it clearer that users should "scroll down" to view all our service options.
+- **Pull request:** #11 and #12
 
 ## The release check
 
@@ -99,9 +99,9 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 
 </td></tr></table>
 
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
+- **Device and browser:** Acer laptop on google chrome
+- **What we found with the keyboard only, and at phone width:** The service could be booked using tab and keyboard alone. The website operated at phone width as well. 
+- **Our decision:** release
 
 ## Not tested yet
 
@@ -116,4 +116,4 @@ because of it. One or two rows are enough.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| TODO: | TODO: |
+| A screen-reader testing on a phone | Users who rely on screen readers may have a difficulty understanding the page structure and navigating the webpage and managing to book a service; resulting in a poor experience. |
