@@ -19,7 +19,9 @@ they know what each choice protects.
 Write under the title who wrote this document, by first name or GitHub username.
 
 ## Sketches
+![Home page sketched at laptop width](mockup-home-laptop.jpg.jpg)
 
+![Home page sketched at phone width](sketch-home-phone.png.png)
 <table width="100%"><tr></tr><tr><td>
 
 **Guidance.** Show your first sketches of the main pages, at phone width and at laptop width, and
