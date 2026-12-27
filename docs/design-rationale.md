@@ -130,7 +130,7 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 
 </td></tr></table>
 
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** Booking form, available on each service page (/services/[slug])
 
 | State | What the user sees |
 | --- | --- |
