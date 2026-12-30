@@ -41,7 +41,7 @@ library. Date of the test: 6 May 2026.
 - **Version of the site:** The live website before any usability improvements 
 - **Device and browser:** Acer desktop on intel core 13, using google chrome as a browser
 - **Place:** Gent, Belgium
-- **Date of the test:** 24/12/2026
+- **Date of the test:** 20/12/2026
 
 ## What we saw
 
@@ -82,7 +82,7 @@ and a child without asking.
 - **Finding:** 1
 - **Fixed or not fixed:** Fixed. The layout and instructions were improved to make the available grooming treatments easier to discover. 
 - **What we changed:** We changed the grooming treatment cards to a side by side column layout, allowing to see more options at once. We also changed the heading to make it clearer that users should "scroll down" to view all our service options.
-- **Pull request:** #11 and #12
+- **Pull request:** #11 
 
 ## The release check
 
